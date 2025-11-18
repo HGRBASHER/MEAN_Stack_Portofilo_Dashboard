@@ -1,0 +1,47 @@
+<br /><br />
+<div class="dashboard-messages">
+  <div class="messages-header">
+    <h2>Contact Messages</h2>
+    <button *ngIf="messages.length > 0" class="delete-all-btn" (click)="deleteAllMessages()">
+      Delete All Messages
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading messages...</p>
+  </div>
+
+  <div *ngIf="!loading && messages.length === 0" class="no-messages">
+    <p>No messages yet.</p>
+  </div>
+
+  <div *ngIf="!loading && messages.length > 0" class="messages-list">
+    <div
+      *ngFor="let message of messages"
+      class="message-card"
+      [class.read]="message.read"
+      (click)="markAsRead(message)"
+    >
+      <div class="message-header">
+        <div class="sender-info">
+          <h3 class="sender-name">{{ message.name }}</h3>
+          <span class="sender-email">{{ message.email }}</span>
+        </div>
+        <div class="message-meta">
+          <span class="message-date">{{ message.createdAt | date : 'medium' }}</span>
+          <span class="message-status" [class.unread]="!message.read">
+            {{ message.read ? 'Read' : 'Unread' }}
+          </span>
+        </div>
+        <button class="delete-btn" (click)="$event.stopPropagation(); deleteMessage(message.id)">
+          Delete
+        </button>
+      </div>
+
+      <div class="message-content">
+        <p>{{ message.message }}</p>
+      </div>
+    </div>
+  </div>
+</div>

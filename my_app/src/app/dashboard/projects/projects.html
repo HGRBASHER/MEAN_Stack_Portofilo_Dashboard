@@ -1,0 +1,53 @@
+<br /><br />
+<div class="projects-dashboard">
+  <h2>Manage Projects</h2>
+
+  <form (ngSubmit)="onSubmit()" [formGroup]="myForm">
+    <div class="basic-info">
+      <input type="text" formControlName="name" placeholder="Main Title" class="title-input" />
+      <textarea
+        formControlName="desc"
+        placeholder="Main Description"
+        rows="3"
+        class="desc-input"
+      ></textarea>
+    </div>
+
+    <div class="projects-section">
+      <h3>Projects List</h3>
+
+      <div formArrayName="projects" class="projects-array">
+        <div
+          *ngFor="let project of projectsArray.controls; let i = index"
+          [formGroupName]="i"
+          class="project-item"
+        >
+          <div class="project-inputs">
+            <input
+              type="text"
+              formControlName="catog"
+              placeholder="Project Category"
+              class="catog-input"
+            />
+            <input
+              type="text"
+              formControlName="projname"
+              placeholder="Project Name"
+              class="projname-input"
+            />
+
+            <button type="button" (click)="removeProject(i)" class="remove-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" (click)="addProject()" class="add-btn">+ Add New Project</button>
+    </div>
+
+    <br />
+
+    <button type="submit" [disabled]="loading" class="save-btn">
+      {{ loading ? 'Saving...' : 'Save Projects' }}
+    </button>
+  </form>
+</div>

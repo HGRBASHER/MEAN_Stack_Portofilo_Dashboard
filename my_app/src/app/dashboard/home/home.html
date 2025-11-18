@@ -1,0 +1,15 @@
+<br /><br />
+<form (ngSubmit)="onSubmit()" [formGroup]="myForm">
+  Name : <input type="text" formControlName="name" /><br />
+  <br />
+  Desc : <input type="text" formControlName="desc" /><br />
+  <br />
+  Projects Count : <input type="text" formControlName="projCount" /><br />
+  <br />
+  Core Tools Count : <input type="text" formControlName="coretools" /><br />
+  <br />
+  Focused Team Count : <input type="text" formControlName="focusedTeam" /><br />
+  <br />
+  Image : <input (change)="onFileChang($event)" type="file" /><br />
+  <button>Add</button>
+</form>

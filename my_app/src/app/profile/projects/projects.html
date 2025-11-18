@@ -1,0 +1,34 @@
+<br /><br />
+<div class="projects-profile" *ngIf="!loading">
+  <div *ngIf="!projectsData" class="no-projects">
+    <div class="empty-state">
+      <h2>No Projects Added Yet</h2>
+      <p>Projects information will appear here once added from the dashboard.</p>
+    </div>
+  </div>
+
+  <div *ngIf="projectsData" class="projects-container">
+    <div class="projects-header">
+      <h1 class="main-title">{{ projectsData.name }}</h1>
+      <p class="main-description">{{ projectsData.desc }}</p>
+    </div>
+    <div class="projects-grid" *ngIf="projectsData.projects && projectsData.projects.length > 0">
+      <div *ngFor="let project of projectsData.projects" class="project-card">
+        <div class="project-info">
+          <span class="project-category">{{ project.catog }}</span>
+          <h3 class="project-name">{{ project.projname }}</h3>
+        </div>
+      </div>
+    </div>
+    <div
+      *ngIf="!projectsData.projects || projectsData.projects.length === 0"
+      class="no-projects-list"
+    >
+      <p>No specific projects added yet.</p>
+    </div>
+  </div>
+</div>
+<div class="loading-container" *ngIf="loading">
+  <div class="loading-spinner"></div>
+  <p>Loading projects...</p>
+</div>

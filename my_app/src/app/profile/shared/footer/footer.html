@@ -1,0 +1,16 @@
+<footer class="footer">
+  <ul class="footer-nav">
+    <li><a routerLink="home" class="nav-link" routerLinkActive="active">Home</a></li>
+    <li><a routerLink="about" class="nav-link" routerLinkActive="active">About</a></li>
+    <li><a routerLink="skills" class="nav-link" routerLinkActive="active">Skills</a></li>
+    <li><a routerLink="projects" class="nav-link" routerLinkActive="active">Projects</a></li>
+    <li><a routerLink="contact-us" class="nav-link" routerLinkActive="active">Contact US</a></li>
+  </ul>
+  <div *ngIf="footerData">
+    <p class="credit">Developed with ❤️ by {{ footerData.name }}</p>
+    <p class="footer-right">{{ footerData.desc }}</p>
+  </div>
+  <div *ngIf="!footerData">
+    <p>Loading footer...</p>
+  </div>
+</footer>

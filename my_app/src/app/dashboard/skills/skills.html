@@ -1,0 +1,44 @@
+<br /><br />
+<div class="skills-dashboard">
+  <h2>Manage Skills</h2>
+
+  <form (ngSubmit)="onSubmit()" [formGroup]="myForm">
+    <div class="basic-info">
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Title (e.g., Frontend Developer)"
+        class="title-input"
+      />
+      <textarea
+        formControlName="desc"
+        placeholder="Description"
+        rows="3"
+        class="desc-input"
+      ></textarea>
+    </div>
+    <div class="skills-section">
+      <h3>Skills List</h3>
+
+      <div formArrayName="skills" class="skills-array">
+        <div *ngFor="let skill of skillsArray.controls; let i = index" class="skill-item">
+          <input
+            type="text"
+            [formControlName]="i"
+            placeholder="Add a skill (e.g., JavaScript)"
+            class="skill-input"
+          />
+          <button type="button" (click)="removeSkill(i)" class="remove-btn">×</button>
+        </div>
+      </div>
+
+      <button type="button" (click)="addSkill()" class="add-btn">+ Add New Skill</button>
+    </div>
+
+    <br />
+
+    <button type="submit" [disabled]="loading" class="save-btn">
+      {{ loading ? 'Saving...' : 'Save Skills' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,53 @@
+<br /><br />
+<section id="home" class="hero-section">
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    Loading...
+  </div>
+
+  <div *ngIf="error && !loading" class="error">
+    <h3>Oops! Something went wrong</h3>
+    <p>{{ error }}</p>
+    <button (click)="loadHomeData()" class="retry-btn">Try Again</button>
+  </div>
+
+  <div *ngIf="homeData && !loading && !error" class="hero-container">
+    <div class="hero-text">
+      <h1>
+        Hello, I'm <span class="highlight">{{ homeData.name || 'Unknown' }}</span>
+      </h1>
+      <p class="hero-description">
+        {{ homeData.desc || 'No description available.' }}
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>{{ homeData.projCount || 0 }}+</h3>
+          <p>Projects</p>
+        </div>
+        <div class="stat">
+          <h3>{{ homeData.coretools || 0 }}+</h3>
+          <p>Core tools</p>
+        </div>
+        <div class="stat">
+          <h3>{{ homeData.focusedTeam || 0 }}+</h3>
+          <p>Focused team</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        [src]="getImageUrl(homeData.imgURL)"
+        [alt]="(homeData.name || 'User') + ' photo'"
+        class="profile-image"
+        (error)="handleImageError($event)"
+      />
+    </div>
+  </div>
+
+  <div *ngIf="!homeData && !loading && !error" class="no-data">
+    <h3>No Data Available</h3>
+    <p>No home data available. Please add data through the dashboard.</p>
+  </div>
+</section>

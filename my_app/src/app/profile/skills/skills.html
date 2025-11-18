@@ -1,0 +1,34 @@
+<br /><br />
+<div class="skills-profile">
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading skills...</p>
+  </div>
+
+  <div *ngIf="!loading && !skillsData" class="no-skills">
+    <div class="empty-state">
+      <h2>No Skills Added Yet</h2>
+      <p>Skills information will appear here once added from the dashboard.</p>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && skillsData" class="skills-container">
+    <div class="skills-header">
+      <h1 class="main-title">{{ skillsData.name }}</h1>
+      <p class="main-description">{{ skillsData.desc }}</p>
+    </div>
+
+    <div class="skills-grid" *ngIf="skillsData.skill && skillsData.skill.length > 0">
+      <div *ngFor="let skill of skillsData.skill" class="skill-card">
+        <h3 class="skill-name">{{ skill }}</h3>
+      </div>
+    </div>
+
+    <div
+      *ngIf="!loading && skillsData && (!skillsData.skill || skillsData.skill.length === 0)"
+      class="no-skills-list"
+    >
+      <p>No specific skills added yet.</p>
+    </div>
+  </div>
+</div>

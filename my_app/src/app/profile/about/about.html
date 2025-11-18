@@ -1,0 +1,54 @@
+<br /><br /><br />
+<div class="about-profile" *ngIf="!loading">
+  <div class="profile-container" *ngIf="aboutData; else noData">
+    <div class="profile-image">
+      <img
+        [src]="'http://localhost:3000/uploads/' + aboutData.imgURL"
+        [alt]="aboutData.name"
+        class="profile-img"
+      />
+    </div>
+    <div class="profile-info">
+      <h1 class="name">{{ aboutData.name }}</h1>
+      <p class="description">{{ aboutData.desc }}</p>
+
+      <div
+        class="debug-info"
+        *ngIf="aboutData"
+        style="background: #f0f0f0; padding: 10px; margin: 10px 0"
+      >
+        <p>
+          Facebook:
+          <a *ngIf="aboutData.facebook; else fbNull" [href]="aboutData.facebook" target="_blank">
+            {{ aboutData.facebook }}
+          </a>
+          <ng-template #fbNull>NULL</ng-template>
+        </p>
+
+        <p>
+          GitHub:
+          <a *ngIf="aboutData.github; else gitNull" [href]="aboutData.github" target="_blank">
+            {{ aboutData.github }}
+          </a>
+          <ng-template #gitNull>NULL</ng-template>
+        </p>
+
+        <p>
+          LinkedIn:
+          <a *ngIf="aboutData.linkedin; else liNull" [href]="aboutData.linkedin" target="_blank">
+            {{ aboutData.linkedin }}
+          </a>
+          <ng-template #liNull>NULL</ng-template>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noData>
+    <div class="no-data">
+      <p>No about information available</p>
+    </div>
+  </ng-template>
+</div>
+
+<div class="loading" *ngIf="loading">Loading...</div>

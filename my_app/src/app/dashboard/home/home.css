@@ -1,0 +1,190 @@
+form {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+form br {
+  display: none;
+}
+
+form {
+  line-height: 1.6;
+}
+
+form input[type="text"],
+form input[type="file"] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  background: #f8f9fa;
+}
+
+form input[type="text"]:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  background: #ffffff;
+}
+
+form input[type="file"] {
+  padding: 10px;
+  background: #f8f9fa;
+  border: 2px dashed #dee2e6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+form input[type="file"]:hover {
+  border-color: #3498db;
+  background: #f1f8ff;
+}
+
+form input[type="file"]::file-selector-button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-weight: 500;
+}
+
+form input[type="file"]::file-selector-button:hover {
+  background: #2980b9;
+}
+
+
+form button {
+  width: 100%;
+  padding: 15px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+form button:hover {
+  background: #219a52;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+form button:active {
+  transform: translateY(0);
+}
+
+form {
+  color: #2c3e50;
+}
+
+form::before {
+  content: "Home Information";
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f1f3f4;
+}
+
+form input.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+  background: #fff5f5;
+}
+
+form input.ng-valid.ng-touched {
+  border-color: #27ae60;
+  background: #f0fff4;
+}
+
+@media (max-width: 768px) {
+  form {
+    margin: 20px 15px;
+    padding: 20px;
+  }
+
+  form input[type="text"],
+  form input[type="file"] {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+
+  form button {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  form::before {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  form {
+    margin: 15px 10px;
+    padding: 15px;
+  }
+
+  form input[type="text"],
+  form input[type="file"] {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  form::before {
+    font-size: 1.3rem;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+form {
+  animation: slideUp 0.5s ease-out;
+}
+
+input[type="text"][formControlName="projCount"],
+input[type="text"][formControlName="coretools"],
+input[type="text"][formControlName="focusedTeam"] {
+  background: #f0f8ff;
+  border-color: #d6eaf8;
+}
+
+input[type="text"][formControlName="projCount"]:focus,
+input[type="text"][formControlName="coretools"]:focus,
+input[type="text"][formControlName="focusedTeam"]:focus {
+  border-color: #3498db;
+  background: #e1f0fa;
+}

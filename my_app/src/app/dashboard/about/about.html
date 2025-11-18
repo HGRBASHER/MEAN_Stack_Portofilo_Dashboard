@@ -1,0 +1,18 @@
+<br /><br />
+<form (ngSubmit)="onSubmit()" [formGroup]="myForm" enctype="multipart/form-data">
+  Name : <input type="text" formControlName="name" /><br />
+  <br />
+  Desc : <input type="text" formControlName="desc" /><br />
+  <br />
+  Facebook URL : <input type="url" formControlName="facebook" /><br />
+  <br />
+  GitHub URL : <input type="url" formControlName="github" /><br />
+  <br />
+  LinkedIn URL : <input type="url" formControlName="linkedin" /><br />
+  <br />
+  Image : <input (change)="onFileChange($event)" type="file" accept="image/*" /><br />
+  <br />
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Processing...' : currentId ? 'Update' : 'Add' }}
+  </button>
+</form>
